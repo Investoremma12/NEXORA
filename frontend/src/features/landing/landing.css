@@ -1,0 +1,91 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap');
+
+.nx {
+	position: relative;
+	isolation: isolate;
+	color: var(--nexora-charcoal);
+	background:
+		radial-gradient(ellipse at 8% 10%, rgb(197 228 255 / 72%), transparent 29rem),
+		radial-gradient(ellipse at 94% 32%, rgb(152 114 245 / 26%), transparent 34rem),
+		radial-gradient(ellipse at 22% 78%, rgb(217 213 255 / 76%), transparent 38rem),
+		var(--nexora-gradient-background);
+	font-family: 'Instrument Sans', system-ui, sans-serif;
+}
+
+/* The dotted veil and orbit rings give the light canvas a Nexora signature. */
+.nx::before {
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	background-image: radial-gradient(circle, rgb(84 38 168 / 22%) 1px, transparent 1.2px);
+	background-size: 28px 28px;
+	content: '';
+	opacity: 0.24;
+	pointer-events: none;
+	mask-image: linear-gradient(to bottom, #000 0%, transparent 90%);
+}
+
+.nx::after {
+	position: fixed;
+	top: 36%;
+	right: -20rem;
+	z-index: -1;
+	width: 46rem;
+	height: 46rem;
+	border: 1px solid rgb(109 74 255 / 13%);
+	border-radius: 50%;
+	box-shadow:
+		0 0 0 2.5rem rgb(109 74 255 / 3%),
+		0 0 0 5rem rgb(84 38 168 / 2%);
+	content: '';
+	pointer-events: none;
+}
+
+.nx :focus-visible {
+	outline: 2px solid #9872f5;
+	outline-offset: 3px;
+}
+
+.nx section[id] {
+	scroll-margin-top: 6rem;
+}
+
+.nx-floor {
+	position: absolute;
+	inset: auto -30% 0;
+	height: 45%;
+	background-image:
+		linear-gradient(#ffffff17 1px, transparent 1px),
+		linear-gradient(90deg, #ffffff17 1px, transparent 1px);
+	background-size: 56px 56px;
+	transform: perspective(340px) rotateX(52deg);
+	transform-origin: bottom;
+	mask-image: linear-gradient(transparent, #000);
+}
+
+.nx-glow {
+	position: absolute;
+	top: -20rem;
+	right: -14rem;
+	width: 40rem;
+	height: 40rem;
+	background: radial-gradient(closest-side, #9872f566, transparent);
+	pointer-events: none;
+}
+
+.nx-cta {
+	background: var(--nexora-gradient-creative);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.nx-glow {
+		animation: nx-drift 5s ease-in-out 1 alternate;
+	}
+}
+
+@keyframes nx-drift {
+	from {
+		transform: translate(8rem, -4rem);
+		opacity: 0;
+	}
+}
