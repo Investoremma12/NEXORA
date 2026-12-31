@@ -1,10 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router';
 import { MotionConfig, motion, useScroll } from 'motion/react';
-import {
-	ArrowUpRight,
-	Check,
-} from 'lucide-react';
+import { ArrowUpRight, Check } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import SiteFooter from '../components/layout/SiteFooter';
@@ -149,10 +146,7 @@ export default function LandingPage() {
 														{tile.subtitle}
 													</p>
 												</div>
-												<ActionLink
-													to="/signup"
-													className="!px-4 !py-2"
-												>
+												<ActionLink to="/signup" className="!px-4 !py-2">
 													Join
 												</ActionLink>
 											</div>
@@ -185,28 +179,18 @@ export default function LandingPage() {
 										you're developing a skill, exploring a new passion, or
 										working towards an idea, there's room for you here.
 									</p>
-									<ActionLink
-										to="/about"
-										variant="secondary"
-										className="mt-8"
-									>
+									<ActionLink to="/about" variant="secondary" className="mt-8">
 										Learn More <ArrowUpRight size={16} />
 									</ActionLink>
 								</Reveal>
 								<ul>
 									{whyPoints.map((item, index) => (
-										<li
-											key={item}
-											className="border-b border-[#E9E5F5] py-4"
-										>
+										<li key={item} className="border-b border-[#E9E5F5] py-4">
 											<Reveal
 												delay={index * 0.08}
 												className="flex gap-4 text-[#1F2937]"
 											>
-												<Check
-													className="shrink-0 text-[#5426A8]"
-													size={20}
-												/>
+												<Check className="shrink-0 text-[#5426A8]" size={20} />
 												{item}
 											</Reveal>
 										</li>
@@ -234,9 +218,7 @@ export default function LandingPage() {
 											strokeWidth={1}
 										/>
 										<Icon size={28} className="text-[#5426A8]" />
-										<h3 className="mt-20 text-2xl font-semibold">
-											{title}
-										</h3>
+										<h3 className="mt-20 text-2xl font-semibold">{title}</h3>
 										<p className="mt-3 max-w-md text-sm leading-6 text-[#6B7280]">
 											{description}
 										</p>
